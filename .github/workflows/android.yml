@@ -24,11 +24,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: true
 
-      - name: Install SDK
+      - name: Install SDK platform
         run: |
-          yes | sdkmanager --licenses || true
           sdkmanager "platforms;android-33" "build-tools;33.0.2"
 
       - uses: gradle/actions/setup-gradle@v4
